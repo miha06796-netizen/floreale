@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF7F4">
+  <meta name="description" content="Floreale — цветочный магазин и студия декора в Кагуле. Букеты, композиции, свадебная флористика, растения и воздушные шары.">
+  <title>FLOREALE — цветы и композиции в Кагуле</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper:#FAF7F4; --white:#fff; --wine:#6E2B3B; --wine-dark:#54202d;
+      --rose:#EADBD8; --rose-light:#F4EAE7; --ink:#222021; --muted:#756d6d;
+      --line:#e9dfdc; --shadow:0 18px 55px rgba(74,39,45,.08);
+      --serif:"Cormorant Garamond", Georgia, serif; --sans:"Manrope",Arial,sans-serif;
+      --radius:24px; --max:1160px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:92px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea,select{font:inherit}
+    button,a{-webkit-tap-highlight-color:transparent}
+    button{cursor:pointer}
+    .wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--wine);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:24px;height:1px;background:currentColor}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2,.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.035em}
+    h1{font-size:clamp(48px,6.2vw,82px);line-height:.98;margin:22px 0 24px;max-width:730px}
+    h2{font-size:clamp(39px,4.5vw,58px);line-height:1.02;margin:14px 0 16px}
+    .section-intro{max-width:590px;color:var(--muted);margin:0}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 23px;border:1px solid transparent;border-radius:999px;background:var(--wine);color:#fff;font-size:12px;font-weight:800;letter-spacing:.035em;transition:transform .25s,background .25s,box-shadow .25s}
+    .btn:hover{background:var(--wine-dark);transform:translateY(-2px);box-shadow:0 10px 24px #6e2b3b25}
+    .btn svg{width:16px;height:16px}
+    .btn-outline{background:transparent;color:var(--wine);border-color:#cdb5b5}
+    .btn-outline:hover{background:var(--rose-light);color:var(--wine);box-shadow:none}
+    .btn-light{background:#fff;color:var(--wine)}
+    .btn-light:hover{background:var(--rose-light);color:var(--wine)}
+    .topbar{position:sticky;top:0;z-index:20;background:#faf7f4ed;backdrop-filter:blur(16px);border-bottom:1px solid #e9dfdcaa}
+    .header{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;flex-direction:column;line-height:1}
+    .brand-name{font-family:var(--serif);font-size:30px;letter-spacing:.13em;color:var(--wine);font-weight:600}
+    .brand-sub{margin-top:7px;font-size:9px;letter-spacing:.09em;color:var(--muted)}
+    nav{display:flex;align-items:center;gap:clamp(14px,2.3vw,30px)}
+    nav a{font-size:11px;font-weight:700;color:#5e5657;transition:color .2s}
+    nav a:hover{color:var(--wine)}
+    .header .btn{min-height:43px;padding-inline:19px;font-size:10px}
+    .menu-toggle{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--wine)}
+    .hero{position:relative;overflow:hidden;padding:86px 0 76px}
+    .hero:before{content:"";position:absolute;width:590px;height:590px;right:-120px;top:-145px;border-radius:50%;background:radial-gradient(circle at 45% 45%,#eadbd8 0,#f1e5e1 38%,#f7efeb 63%,transparent 70%);opacity:.9}
+    .hero:after{content:"";position:absolute;width:310px;height:310px;right:90px;top:80px;border:1px solid #c9a8a4;border-radius:50%;opacity:.4}
+    .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:50px}
+    .hero-copy{padding:12px 0}
+    .hero h1 em{color:var(--wine);font-style:normal}
+    .hero-lead{max-width:630px;color:#655d5d;font-size:15px;line-height:1.9}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .hero-facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:35px}
+    .fact{display:flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid #e7dcd8;background:#ffffffa8;border-radius:12px;color:#5d5354;font-size:10px;font-weight:700}
+    .fact svg{width:15px;height:15px;color:var(--wine);flex:none}
+    .hero-art{position:relative;min-height:440px;display:grid;place-items:center}
+    .art-orbit{position:absolute;width:min(100%,420px);aspect-ratio:1;border:1px solid #c9a9a5;border-radius:50%;transform:rotate(-17deg)}
+    .art-orbit:before,.art-orbit:after{content:"";position:absolute;border:1px solid #c9a9a566;border-radius:50%;inset:24px -14px;transform:rotate(35deg)}
+    .art-orbit:after{inset:65px 28px;transform:rotate(-55deg)}
+    .bouquet{position:relative;width:310px;height:370px;display:grid;place-items:center;filter:drop-shadow(0 22px 20px #6e2b3b16)}
+    .bouquet svg{width:100%;height:100%;overflow:visible}
+    .art-note{position:absolute;right:0;bottom:40px;padding:15px 19px;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);font-family:var(--serif);font-size:20px;color:var(--wine);transform:rotate(-4deg)}
+    .art-stamp{position:absolute;left:0;top:50px;width:82px;height:82px;border:1px solid #c8aaa5;border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--wine);font-size:8px;letter-spacing:.16em;line-height:1.5;transform:rotate(-12deg)}
+    .section{padding:94px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:38px}
+    .section-head .section-intro{max-width:430px}
+    .catalog{background:#fff;border-block:1px solid var(--line)}
+    .catalog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .category{position:relative;overflow:hidden;min-height:255px;padding:25px 25px 23px;background:var(--paper);border:1px solid #eee5e2;border-radius:20px;display:flex;flex-direction:column;transition:transform .3s,border-color .3s,box-shadow .3s}
+    .category:hover{transform:translateY(-5px);border-color:#d8c1bd;box-shadow:var(--shadow)}
+    .category-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    .category-icon{width:47px;height:47px;display:grid;place-items:center;border-radius:15px;background:var(--rose-light);color:var(--wine)}
+    .category-icon svg{width:23px;height:23px}
+    .category-num{font-family:var(--serif);font-size:19px;color:#b99b98}
+    .category h3{font-family:var(--serif);font-size:29px;line-height:1.05;font-weight:600;margin-bottom:9px}
+    .category p{font-size:12px;line-height:1.8;color:var(--muted);margin-bottom:22px}
+    .category .choose{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding:0;border:0;background:none;color:var(--wine);font-size:10px;font-weight:800;letter-spacing:.04em;text-align:left}
+    .choose svg{width:14px;height:14px;transition:transform .2s}
+    .choose:hover svg{transform:translateX(4px)}
+    .delivery{background:var(--rose-light)}
+    .delivery-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+    .delivery-copy h2{max-width:470px}
+    .delivery-copy .section-intro{margin-bottom:27px}
+    .delivery-cards{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .info-card{padding:23px;background:#fff;border:1px solid #eadbd8;border-radius:18px;min-height:155px}
+    .info-card.wide{grid-column:1/-1;min-height:130px}
+    .info-icon{width:36px;height:36px;border-radius:12px;background:var(--rose-light);color:var(--wine);display:grid;place-items:center;margin-bottom:15px}
+    .info-icon svg{width:18px;height:18px}
+    .info-card small{display:block;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;margin-bottom:5px}
+    .info-card strong{display:block;font-size:14px;line-height:1.55}
+    .info-card p{font-size:11px;color:var(--muted);margin:5px 0 0}
+    .address-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .copy-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--wine);font-size:10px;font-weight:800;white-space:nowrap}
+    .copy-btn svg{width:14px;height:14px}
+    .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:38px}
+    .why-card{padding:25px 21px;border:1px solid var(--line);border-radius:18px;background:#fff;min-height:190px}
+    .why-card .number{font-family:var(--serif);font-size:35px;color:#c7a9a5;line-height:1;margin-bottom:22px}
+    .why-card h3{font-family:var(--serif);font-size:23px;line-height:1.1;margin-bottom:9px}
+    .why-card p{font-size:11px;line-height:1.8;color:var(--muted);margin:0}
+    .order{padding:0 0 100px}
+    .order-panel{position:relative;overflow:hidden;display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;padding:58px;background:var(--wine);border-radius:28px;color:#fff}
+    .order-panel:after{content:"";position:absolute;width:390px;height:390px;right:-160px;top:-190px;border:1px solid #ffffff2c;border-radius:50%;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff06}
+    .order-copy{position:relative;z-index:1}
+    .order-copy .eyebrow{color:#e8c9c8}
+    .order-copy h2{font-size:clamp(39px,4vw,54px);margin-top:18px}
+    .order-copy p{max-width:310px;color:#eadadd;font-size:12px;line-height:1.9}
+    .order-social{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+    .order-social a{font-size:10px;font-weight:800;color:#fff;border-bottom:1px solid #ffffff70;padding-bottom:3px}
+    .order-form{position:relative;z-index:1;display:grid;gap:14px}
+    .field{display:grid;gap:7px}
+    .field label{font-size:10px;font-weight:800;color:#f0dfe1;letter-spacing:.04em}
+    .field input,.field textarea,.field select{width:100%;border:1px solid #ffffff38;background:#ffffff12;border-radius:12px;color:#fff;padding:13px 14px;outline:none;transition:border .2s,background .2s}
+    .field input::placeholder,.field textarea::placeholder{color:#e7cfd3a8}
+    .field input:focus,.field textarea:focus,.field select:focus{border-color:#f2d7d8;background:#ffffff1c}
+    .field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center;padding-right:40px}
+    .field select option{color:var(--ink);background:#fff}
+    .field textarea{min-height:92px;resize:vertical}
+    .form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:3px}
+    .form-actions .btn{min-height:48px}
+    .form-actions .btn-outline{border-color:#ffffff70;color:#fff}
+    .form-actions .btn-outline:hover{background:#ffffff18}
+    .form-hint{font-size:10px;color:#e9d4d8;margin:0}
+    .toast{position:fixed;left:50%;bottom:24px;z-index:50;transform:translate(-50%,20px);padding:12px 18px;background:#282124;color:#fff;border-radius:999px;font-size:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    footer{padding:30px 0;border-top:1px solid var(--line);background:#fff}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:25px}
+    .footer-details{display:flex;gap:25px;flex-wrap:wrap;color:var(--muted);font-size:10px}
+    .footer-social{display:flex;gap:16px}
+    .footer-social a{font-size:10px;font-weight:800;color:var(--wine)}
+    .copyright{font-size:9px;color:#a69b9a;margin-top:12px}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:none}
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+    @media(max-width:900px){
+      .hero-grid{grid-template-columns:1fr  .72fr;gap:15px}.hero-art{min-height:360px}.bouquet{width:260px;height:320px}
+      .delivery-grid{gap:30px}.why-grid{grid-template-columns:repeat(2,1fr)}
+      .order-panel{gap:32px;padding:42px}
+      nav{gap:13px}nav a{font-size:10px}
+    }
+    @media(max-width:700px){
+      .wrap{width:min(100% - 36px,var(--max))}
+      .header{height:72px}.brand-name{font-size:27px}.brand-sub{font-size:8px}
+      .menu-toggle{display:grid;place-items:center}
+      nav{display:none;position:absolute;left:18px;right:18px;top:72px;padding:17px;background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);align-items:stretch;gap:0}
+      nav.open{display:flex;flex-direction:column}
+      nav a{padding:12px 8px;font-size:12px;border-bottom:1px solid #f1e9e7}
+      nav a:last-child{border:0}
+      .header>.btn{display:none}
+      .hero{padding:57px 0 48px}
+      .hero-grid{grid-template-columns:1fr;gap:4px}
+      h1{font-size:clamp(47px,12vw,66px);max-width:580px;margin:18px 0}
+      .hero-lead{font-size:13px;line-height:1.85}
+      .hero-art{min-height:295px;margin-top:4px}
+      .art-orbit{width:270px}.bouquet{width:205px;height:260px}
+      .art-stamp{left:7%;top:22px;width:65px;height:65px;font-size:7px}
+      .art-note{right:5%;bottom:20px;font-size:17px;padding:11px 14px}
+      .hero-facts{gap:7px;margin-top:24px}
+      .fact{font-size:9px;padding:9px 10px}
+      .section{padding:68px 0}
+      .section-head{display:block;margin-bottom:27px}
+      .section-head .section-intro{margin-top:12px}
+      .catalog-grid{grid-template-columns:1fr 1fr;gap:10px}
+      .category{min-height:245px;padding:17px 15px;border-radius:17px}
+      .category h3{font-size:25px}.category p{font-size:10px;line-height:1.7}
+      .category-icon{width:40px;height:40px}.category-num{font-size:16px}
+      .category .choose{font-size:9px}
+      .delivery-grid{grid-template-columns:1fr;gap:27px}
+      .delivery-cards{gap:10px}.info-card{padding:17px;min-height:145px}.info-card.wide{min-height:120px}
+      .info-card strong{font-size:12px}.address-row{align-items:flex-start;flex-direction:column}
+      .why-grid{gap:10px;margin-top:27px}.why-card{padding:18px 15px;min-height:175px}
+      .why-card .number{font-size:29px;margin-bottom:18px}.why-card h3{font-size:21px}
+      .order{padding-bottom:65px}
+      .order-panel{grid-template-columns:1fr;gap:28px;padding:30px 21px;border-radius:22px}
+      .order-copy h2{font-size:43px}.order-copy p{max-width:100%}
+      .form-actions{display:grid;grid-template-columns:1fr}
+      .form-actions .btn{width:100%}
+      .footer-inner{align-items:flex-start;flex-direction:column;gap:18px}
+      .footer-details{display:grid;gap:8px}
+    }
+    @media(max-width:380px){
+      .catalog-grid{grid-template-columns:1fr}
+      .category{min-height:215px}
+      .hero-actions .btn{width:100%}
+      .fact{font-size:8px}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap header">
+      <a class="brand" href="#top" aria-label="Floreale — на главную">
+        <span class="brand-name">FLOREALE</span>
+        <span class="brand-sub">Кагул · Цветы и композиции</span>
+      </a>
+      <nav id="mainNav" aria-label="Основная навигация">
+        <a href="#catalog">Ассортимент</a>
+        <a href="#delivery">Доставка и график</a>
+        <a href="#about">О нас</a>
+        <a href="#order">Заказать</a>
+      </nav>
+      <a class="btn" href="#order">Быстрый заказ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Цветочная студия · Cahul</span>
+          <h1>Цветы по поводу и без с <em>доставкой</em> в Кагуле</h1>
+          <p class="hero-lead">Свежие букеты, авторские композиции, свадебная флористика, комнатные растения и воздушные шары. Работаем с 07:00 до 24:00 без выходных с доставкой в течение часа.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#order">Оформить заказ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-outline" href="#catalog">Посмотреть направления</a>
+          </div>
+          <div class="hero-facts">
+            <span class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>07:00–24:00 без выходных</span>
+            <span class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h13l-2-2m2 2-2 2M5 8h7M5 16h7"/><circle cx="18" cy="16" r="3"/></svg>Доставка за час</span>
+            <span class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.3"/></svg>str. Ștefan Cel Mare 15</span>
+          </div>
+        </div>
+        <div class="hero-art reveal" aria-label="Декоративная иллюстрация цветочного букета">
+          <div class="art-orbit"></div>
+          <div class="art-stamp">FLOWERS<br>WITH LOVE<br>· CAHUL ·</div>
+          <div class="bouquet">
+            <svg viewBox="0 0 320 390" role="img" aria-hidden="true">
+              <defs>
+                <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eadbd8"/><stop offset="1" stop-color="#cdaaa7"/></linearGradient>
+                <linearGradient id="stem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#78816a"/><stop offset="1" stop-color="#394d3e"/></linearGradient>
+              </defs>
+              <g fill="none" stroke="url(#stem)" stroke-width="3" stroke-linecap="round">
+                <path d="M159 180Q132 254 122 326"/><path d="M160 176Q178 250 199 326"/><path d="M145 190Q98 255 88 321"/><path d="M175 184Q230 245 236 320"/><path d="M160 185Q157 250 160 333"/>
+                <path d="M128 255q-34-25-47-7 16 29 47 7ZM196 265q31-28 47-12-12 31-47 12ZM112 282q-30-20-43-3 16 27 43 3ZM211 290q30-20 43-4-16 28-43 4Z" fill="#8b987d" stroke="none"/>
+              </g>
+              <g transform="translate(160 108)">
+                <g fill="#9b5262">
+                  <ellipse cy="-25" rx="13" ry="25"/><ellipse cy="-25" rx="13" ry="25" transform="rotate(72)"/><ellipse cy="-25" rx="13" ry="25" transform="rotate(144)"/><ellipse cy="-25" rx="13" ry="25" transform="rotate(216)"/><ellipse cy="-25" rx="13" ry="25" transform="rotate(288)"/>
+                </g><circle r="10" fill="#d7ae78"/>
+              </g>
+              <g transform="translate(93 153) scale(.78)">
+                <g fill="#d7a4a2"><ellipse cy="-23" rx="12" ry="24"/><ellipse cy="-23" rx="12" ry="24" transform="rotate(72)"/><ellipse cy="-23" rx="12" ry="24" transform="rotate(144)"/><ellipse cy="-23" rx="12" ry="24" transform="rotate(216)"/><ellipse cy="-23" rx="12" ry="24" transform="rotate(288)"/></g><circle r="9" fill="#e8c58f"/>
+              </g>
+              <g transform="translate(221 148) scale(.88)">
+                <g fill="#f1e4d9"><ellipse cy="-24" rx="13" ry="25"/><ellipse cy="-24" rx="13" ry="25" transform="rotate(60)"/><ellipse cy="-24" rx="13" ry="25" transform="rotate(120)"/><ellipse cy="-24" rx="13" ry="25" transform="rotate(180)"/><ellipse cy="-24" rx="13" ry="25" transform="rotate(240)"/><ellipse cy="-24" rx="13" ry="25" transform="rotate(300)"/></g><circle r="9" fill="#d9b47c"/>
+              </g>
+              <g transform="translate(135 207) scale(.55)">
+                <g fill="#d7a4a2"><ellipse cy="-22" rx="12" ry="23"/><ellipse cy="-22" rx="12" ry="23" transform="rotate(72)"/><ellipse cy="-22" rx="12" ry="23" transform="rotate(144)"/><ellipse cy="-22" rx="12" ry="23" transform="rotate(216)"/><ellipse cy="-22" rx="12" ry="23" transform="rotate(288)"/></g><circle r="8" fill="#d8b27b"/>
+              </g>
+              <g transform="translate(197 205) scale(.58)">
+                <g fill="#a95e6d"><ellipse cy="-22" rx="12" ry="23"/><ellipse cy="-22" rx="12" ry="23" transform="rotate(72)"/><ellipse cy="-22" rx="12" ry="23" transform="rotate(144)"/><ellipse cy="-22" rx="12" ry="23" transform="rotate(216)"/><ellipse cy="-22" rx="12" ry="23" transform="rotate(288)"/></g><circle r="8" fill="#e0bd88"/>
+              </g>
+              <path d="M67 213Q158 248 254 210L218 359Q160 379 101 358Z" fill="url(#paper)" opacity=".92"/>
+              <path d="M67 213Q158 275 254 210M101 358Q159 375 218 359" fill="none" stroke="#b88f8b" stroke-width="2"/>
+              <path d="M157 275q-35 12-26 36 22 2 26-36Zm4 0q35 12 26 36-22 2-26-36Z" fill="#8a4a58"/>
+              <path d="M160 277v-8" stroke="#8a4a58" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="art-note">Цветы с душой</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section catalog" id="catalog">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Что создаём</span><h2>Найдите свой<br>цветочный повод</h2></div>
+          <p class="section-intro">От небольшого знака внимания до оформления важного события. Выберите направление, а детали мы обсудим вместе.</p>
+        </div>
+        <div class="catalog-grid">
+          <article class="category reveal">
+            <div class="category-top"><span class="category-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21v-8M12 13C5 13 4 7 5 4c5 0 8 3 7 9Zm0 1c0-6 4-9 8-9 1 5-2 9-8 9Z"/><path d="M8 21h8"/></svg></span><span class="category-num">01</span></div>
+            <h3>Букеты</h3><p>Свежие монобукеты и сборные букеты на день рождения, свидание, благодарность или важный повод.</p>
+            <button class="choose" data-category="Букеты">Выбрать направление <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+          </article>
+          <article class="category reveal">
+            <div class="category-top"><span class="category-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/><path d="M12 8v9m-4-5 4 2 4-3"/></svg></span><span class="category-num">02</span></div>
+            <h3>Композиции</h3><p>Цветочные композиции в коробках, корзинах и кашпо для дома, офиса или торжества.</p>
+            <button class="choose" data-category="Композиции">Выбрать направление <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+          </article>
+          <article class="category reveal">
+            <div class="category-top"><span class="category-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z"/><path d="M9 11h6M12 8v7"/></svg></span><span class="category-num">03</span></div>
+            <h3>Невестам</h3><p>Букеты невесты, оформление и флористические решения для свадеб и особых событий.</p>
+            <button class="choose" data-category="Невестам">Выбрать направление <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+          </article>
+          <article class="category reveal">
+            <div class="category-top"><span class="category-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20h16M7 20V9l5-5 5 5v11"/><path d="M12 4v9m-4-3q4-2 8 0"/></svg></span><span class="category-num">04</span></div>
+            <h3>Комнатные растения</h3><p>Зелёные и цветущие растения для уюта дома и озеленения вашего пространства.</p>
+            <button class="choose" data-category="Комнатные растения">Выбрать направление <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+          </article>
+          <article class="category reveal">
+            <div class="category-top"><span class="category-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3c-3 0-5 2-5 5 0 4 5 8 5 8s5-4 5-8c0-3-2-5-5-5Z"/><path d="M12 16v5m-3 0h6M9 8h.01M15 8h.01"/></svg></span><span class="category-num">05</span></div>
+            <h3>Воздушные шары</h3><p>Праздничные сеты и шары как дополнение к букету или самостоятельный сюрприз.</p>
+            <button class="choose" data-category="Воздушные шары">Выбрать направление <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+          </article>
+          <article class="category reveal">
+            <div class="category-top"><span class="category-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4"/><circle cx="12" cy="12" r="8.5"/></svg></span><span class="category-num">06</span></div>
+            <h3>Сезонные коллекции</h3><p>Тематические подборки к праздникам, новым сезонам и особым датам.</p>
+            <button class="choose" data-category="Сезонные и праздничные коллекции">Выбрать направление <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section delivery" id="delivery">
+      <div class="wrap delivery-grid">
+        <div class="delivery-copy reveal">
+          <span class="eyebrow">Всегда рядом</span>
+          <h2>Красивый жест — вовремя</h2>
+          <p class="section-intro">Пусть приятные моменты случаются без лишних хлопот. Выберите удобный способ получить свой заказ.</p>
+          <a class="btn" href="#order">Уточнить детали <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+        <div class="delivery-cards reveal">
+          <div class="info-card">
+            <span class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <small>График работы</small><strong>Ежедневно, 07:00–24:00</strong><p>Без выходных, с раннего утра до полуночи</p>
+          </div>
+          <div class="info-card">
+            <span class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="17.5" cy="19" r="1.5"/></svg></span>
+            <small>Доставка</small><strong>По Кагулу в течение часа</strong><p>Также можно забрать заказ самостоятельно</p>
+          </div>
+          <div class="info-card wide">
+            <span class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.3"/></svg></span>
+            <small>Наш адрес</small>
+            <div class="address-row"><strong>str. Ștefan Cel Mare 15, Cahul 3909</strong><button class="copy-btn" id="copyAddress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Скопировать</button></div>
+            <p>Кагул, Молдова</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="reveal"><span class="eyebrow">Почему Floreale</span><h2>Внимание в каждой детали</h2><p class="section-intro">Мы помогаем подобрать цветы и настроение для вашего события, учитывая повод, пожелания и бюджет.</p></div>
+        <div class="why-grid">
+          <article class="why-card reveal"><div class="number">01</div><h3>Всегда на связи</h3><p>Работаем без выходных с раннего утра до полуночи.</p></article>
+          <article class="why-card reveal"><div class="number">02</div><h3>Бережно и быстро</h3><p>Оперативная доставка по Кагулу в течение часа.</p></article>
+          <article class="why-card reveal"><div class="number">03</div><h3>Больше, чем букеты</h3><p>От классической флористики до свадебного декора, растений и шаров.</p></article>
+          <article class="why-card reveal"><div class="number">04</div><h3>С вашим настроением</h3><p>Индивидуальный подход к бюджету, поводу и личным пожеланиям.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="order" id="order">
+      <div class="wrap">
+        <div class="order-panel reveal">
+          <div class="order-copy">
+            <span class="eyebrow">Давайте создадим красоту</span>
+            <h2>Расскажите,<br>что задумали</h2>
+            <p>Оставьте пожелания, и мы подготовим заявку для отправки в Instagram. Наличие и детали заказа можно уточнить напрямую.</p>
+            <div class="order-social"><a href="https://www.instagram.com/floreale.cahul/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a><a href="https://www.tiktok.com/@floreale.cahul" target="_blank" rel="noopener noreferrer">TIKTOK ↗</a></div>
+          </div>
+          <form class="order-form" id="orderForm">
+            <div class="field"><label for="category">Направление</label><select id="category" name="category"><option value="Букеты">Букеты</option><option value="Композиции">Композиции</option><option value="Невестам">Невестам</option><option value="Комнатные растения">Комнатные растения</option><option value="Воздушные шары">Воздушные шары</option><option value="Сезонные и праздничные коллекции">Сезонные и праздничные коллекции</option><option value="Пока не определился(ась)">Пока не определился(ась)</option></select></div>
+            <div class="field"><label for="customerName">Ваше имя</label><input id="customerName" name="name" type="text" placeholder="Как к вам обращаться?" autocomplete="name"></div>
+            <div class="field"><label for="wishes">Повод или пожелания</label><textarea id="wishes" name="wishes" placeholder="Например: букет в нежных оттенках, день рождения, бюджет..."></textarea></div>
+            <div class="field"><label for="timing">Желаемое время</label><input id="timing" name="timing" type="text" placeholder="Например: сегодня к 18:00 или доставка в течение часа"></div>
+            <div class="form-actions">
+              <button class="btn btn-light" type="submit">Скопировать заявку и открыть Instagram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+              <a class="btn btn-outline" href="https://www.tiktok.com/@floreale.cahul" target="_blank" rel="noopener noreferrer">Открыть TikTok ↗</a>
+            </div>
+            <p class="form-hint">Заявка будет скопирована. В Instagram вставьте её в сообщение магазину.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <a class="brand" href="#top"><span class="brand-name">FLOREALE</span><span class="brand-sub">Кагул · Цветы и композиции</span></a>
+        <div class="footer-details"><span>str. Ștefan Cel Mare 15, Cahul 3909</span><span>Ежедневно · 07:00–24:00</span></div>
+        <div class="footer-social"><a href="https://www.instagram.com/floreale.cahul/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.tiktok.com/@floreale.cahul" target="_blank" rel="noopener noreferrer">TikTok ↗</a></div>
+      </div>
+      <div class="copyright">© <span id="year"></span> FLOREALE. Цветы, которые говорят за вас.</div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const instagramUrl = 'https://www.instagram.com/floreale.cahul/';
+      const nav = document.getElementById('mainNav');
+      const menuToggle = document.getElementById('menuToggle');
+      const toast = document.getElementById('toast');
+      const categorySelect = document.getElementById('category');
+      let toastTimer;
+
+      function notify(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+      }
+
+      menuToggle.addEventListener('click', () => {
+        const opened = nav.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(opened));
+        menuToggle.setAttribute('aria-label', opened ? 'Закрыть меню' : 'Открыть меню');
+      });
+      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }));
+
+      document.querySelectorAll('[data-category]').forEach(button => {
+        button.addEventListener('click', () => {
+          categorySelect.value = button.dataset.category;
+          document.getElementById('order').scrollIntoView({behavior:'smooth'});
+          setTimeout(() => document.getElementById('customerName').focus({preventScroll:true}), 550);
+        });
+      });
+
+      async function copyText(value) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(value);
+          return;
+        }
+        const helper = document.createElement('textarea');
+        helper.value = value;
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        const copied = document.execCommand('copy');
+        helper.remove();
+        if (!copied) throw new Error('Не удалось скопировать текст');
+      }
+
+      document.getElementById('copyAddress').addEventListener('click', async () => {
+        try {
+          await copyText('str. Ștefan Cel Mare 15, Cahul 3909');
+          notify('Адрес скопирован');
+        } catch {
+          notify('Не удалось скопировать адрес');
+        }
+      });
+
+      document.getElementById('orderForm').addEventListener('submit', async event => {
+        event.preventDefault();
+        const name = document.getElementById('customerName').value.trim();
+        const category = categorySelect.value;
+        const wishes = document.getElementById('wishes').value.trim();
+        const timing = document.getElementById('timing').value.trim();
+        const request = [
+          'Здравствуйте, Floreale! Хочу уточнить заказ.',
+          '',
+          'Направление: ' + category,
+          'Имя: ' + (name || 'Не указано'),
+          'Повод и пожелания: ' + (wishes || 'Хочу обсудить детали'),
+          'Желаемое время: ' + (timing || 'По согласованию')
+        ].join('\n');
+
+        try {
+          await copyText(request);
+          notify('Заявка скопирована. Открываем Instagram…');
+        } catch {
+          notify('Не удалось скопировать. Попробуйте ещё раз.');
+          return;
+        }
+        window.open(instagramUrl, '_blank', 'noopener,noreferrer');
+      });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, {threshold:0.12});
+        document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+      } else {
+        document.querySelectorAll('.reveal').forEach(element => element.classList.add('visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
